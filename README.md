@@ -1,282 +1,85 @@
-# CleanCache
+<div align="center">
+  <img src="icons/icon128.png" alt="CleanCache Logo" width="128" />
+  <h1>✨ CleanCache ✨</h1>
+  <p><strong>Clear. Reload. Start fresh.</strong></p>
 
-> **Clear. Reload. Start fresh.**
+  [![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
+  [![Manifest Version: 3](https://img.shields.io/badge/Manifest-V3-purple)](https://developer.chrome.com/docs/extensions/mv3/intro/)
+  [![Privacy: 100% Local](https://img.shields.io/badge/Privacy-100%25_Local-success)](#-privacy-first)
 
-A production-ready, privacy-first browser extension for developers and power users.
-Clear site data and hard reload in one click — cache, storage, cookies, service workers, and more.
+  <p>
+    A premium, privacy-first browser extension for developers and power users.<br />
+    Clear site data and perform hard reloads with a single click.
+  </p>
+</div>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Manifest Version: 3](https://img.shields.io/badge/Manifest-V3-indigo)](https://developer.chrome.com/docs/extensions/mv3/intro/)
+<br/>
 
----
+## 🚀 What is CleanCache?
 
-## Features
+CleanCache is the ultimate tool for Web Developers, QA Testers, and Privacy Enthusiasts. 
+Ever found yourself frustrated because a website wouldn't update after you changed the code? Or maybe you just want to completely wipe a site's cookies and local storage without losing your data on *other* sites?
 
-| Feature | Chrome | Edge | Brave | Opera | Firefox | Safari |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Hard Reload (bypass cache) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Clear site HTTP cache | ✓ | ✓ | ✓ | ✓ | ⚠️¹ | — |
-| Clear Cache Storage | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Clear LocalStorage | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Clear IndexedDB | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Clear Service Workers | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Clear site Cookies | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Browser-wide cleanup | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Context menu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Keyboard shortcuts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Dark / Light / System theme | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Custom presets | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Protected sites list | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Settings export / import | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+With **CleanCache**, you can instantly wipe out Cache, Cookies, LocalStorage, IndexedDB, and Service Workers for the **current tab**, and automatically hard-reload the page. 
 
-> ¹ Firefox clears the **entire browser cache** — per-site HTTP cache scoping is not supported (Firefox API limitation).
+## ⚡ Key Features
 
----
-
-## Privacy
-
-- **Zero backend** — no servers, no telemetry, no analytics
-- **Zero remote content** — no CDN, no external fonts, no external images
-- **Zero tracking** — no URLs stored, no site names logged
-- All data stored locally in `chrome.storage.local` / `browser.storage.local`
-- Only integer counters are stored for statistics (no URLs, no timestamps per site)
+- **🎯 Precision Cleaning:** Clear data *only* for the site you are currently on. No more signing out of every website just to fix one!
+- **🎨 Premium Interface:** Enjoy a beautifully crafted, glassmorphic UI with a sleek **Dark Mode**.
+- **⌨️ Keyboard Shortcuts:** Hit `Alt + Shift + X` to instantly wipe and reload the current site.
+- **🛡️ Protected Sites:** Add domains like `mybank.com` to your protected list to prevent accidental wipe-outs.
+- **⚙️ Custom Presets:** Choose what gets deleted. Want to keep Cookies but delete LocalStorage and Cache? You got it.
 
 ---
 
-## Cleanup Presets
+## 🛠️ How It Works
 
-| Preset | What it clears | Use case |
-|---|---|---|
-| **Quick Refresh** | Nothing — hard reload only | Check for visual changes |
-| **Developer Reset** | Cache, Cache Storage, LocalStorage, IndexedDB, Service Workers | Local dev — no cookie impact |
-| **Site Reset** | Cache Storage, LocalStorage, IndexedDB, Service Workers | Standard reset |
-| **Deep Reset** | All of Developer Reset + Cookies | Full reset, sign-out included |
-| **Browser Cache** | HTTP cache (browser-wide) | General cache flush |
-| **Custom** | You choose | Any combination |
+Under the hood, CleanCache utilizes modern **Manifest V3** browser extension APIs to surgically remove data.
 
----
-
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-|---|---|
-| `Alt + Shift + R` | Hard reload current tab |
-| `Alt + Shift + X` | Reset current site (default preset) |
-
-Shortcuts can be reconfigured in:
-- Chrome/Edge/Brave: `chrome://extensions/shortcuts`
-- Firefox: `about:addons` → Gear icon → Manage Extension Shortcuts
-- Opera: `opera://extensions/shortcuts`
+1. **You Click the Button** (or press the shortcut).
+2. CleanCache identifies the exact domain you are currently browsing.
+3. It checks your **Cleanup Preset** to see exactly which data types you want to destroy.
+4. It commands the browser's internal engine to flush the specific HTTP Cache, Service Workers, and Storage layers.
+5. Finally, it forces a **Hard Reload** (`bypassCache: true`), ensuring the browser fetches completely fresh files from the server.
 
 ---
 
-## Installation
+## 💻 How to Install on Your Device
 
-### Chrome Web Store / Edge Add-ons / Firefox Add-ons
+Since the extension is currently in beta and preparing for store releases, you can install it manually in less than a minute!
 
-> Store submission coming soon. Use the manual install method below in the meantime.
+### For Chromium Browsers (Chrome, Edge, Brave, Opera)
+1. **Download the code:** Click the green **`<> Code`** button at the top of this repository and select **Download ZIP**. Extract it to a folder.
+2. **Open Extensions Page:** 
+   - Chrome: Type `chrome://extensions` in your address bar.
+   - Edge: Type `edge://extensions`.
+3. **Enable Developer Mode:** Toggle the "Developer mode" switch in the top right corner.
+4. **Load the Extension:** Click the **Load unpacked** button in the top left.
+5. **Select the Folder:** Browse to the folder you extracted, and select the `dist/chrome` (or `dist/edge`) folder inside it.
+6. 🎉 **Done!** Pin CleanCache to your toolbar for easy access.
 
-### Manual Install (Developer Mode)
+### For Firefox
+1. **Download the code** (same as step 1 above).
+2. Open `about:debugging` in your Firefox address bar.
+3. Click on **This Firefox** on the left menu.
+4. Click the **Load Temporary Add-on...** button.
+5. Select the `manifest.json` file located inside the `dist/firefox` folder.
 
-**Chrome / Edge / Brave / Opera:**
-
-1. Download or build the extension (see [Build](#build))
-2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`, `opera://extensions`)
-3. Enable **Developer mode**
-4. Click **Load unpacked**
-5. Select the `dist/chrome/` directory
-
-**Firefox:**
-
-1. Open `about:debugging`
-2. Click **This Firefox**
-3. Click **Load Temporary Add-on...**
-4. Select `dist/firefox/manifest.json`
-
-> Firefox temporary add-ons are removed when Firefox restarts.
-> For permanent installation, submit to [addons.mozilla.org](https://addons.mozilla.org).
-
-**Safari:** See [SAFARI_BUILD.md](SAFARI_BUILD.md)
+> **Note:** Firefox temporary add-ons are removed when you restart the browser. A permanent store release is coming soon!
 
 ---
 
-## Build
+## 🔒 Privacy First
 
-### Prerequisites
+We take your privacy seriously. **CleanCache is completely offline.**
 
-- **Node.js** 18 or later (uses built-in `node:test`, `node:assert`, `zlib`)
-- No npm install required for the build — zero external runtime dependencies
-
-### Commands
-
-```bash
-# Generate icon PNG files (run once)
-node scripts/generate-icons.mjs
-
-# Run tests
-node --test tests/validation.test.js tests/cleanup.test.js tests/compatibility.test.js
-
-# Build all browser distributions
-node scripts/build.mjs
-
-# Verify build integrity
-node scripts/verify.mjs
-
-# Package as .zip files (store-ready)
-node scripts/package.mjs
-```
-
-Or using npm scripts:
-
-```bash
-npm run icons    # Generate icons
-npm test         # Run tests
-npm run build    # Build all targets
-npm run verify   # Verify build
-npm run package  # Create release ZIPs
-```
-
-### Build Output
-
-```
-dist/
-  chrome/          → Chrome, Chromium
-  edge/            → Microsoft Edge
-  brave/           → Brave Browser
-  opera/           → Opera
-  firefox/         → Mozilla Firefox
-  safari-source/   → Safari (requires Xcode on macOS)
-release/
-  CleanCache-Chrome-v1.0.0.zip
-  CleanCache-Firefox-v1.0.0.zip
-  ...
-```
+- **❌ No Servers:** We don't have servers. Your data never leaves your computer.
+- **❌ No Tracking:** We don't log the URLs you visit or the sites you clean. 
+- **❌ No Analytics:** Zero telemetry or usage tracking.
+- **✅ 100% Local:** All your presets, stats, and protected sites are stored directly in your browser's secure local storage.
 
 ---
 
-## Architecture
-
-```
-src/
-  background/
-    background.js       Message handler, context menus, keyboard commands
-  compatibility/
-    api.js              Promise adapter (Chrome callbacks → Promise)
-    capabilities.js     Feature detection per browser
-    chromium.js         Chromium-specific adapter
-    firefox.js          Firefox-specific adapter
-    safari.js           Safari-specific adapter
-  core/
-    browser-cleanup.js  Browser-wide data cleanup
-    cleaner.js          Operation orchestrator (single entry point)
-    hard-reload.js      Hard reload (bypassCache: true)
-    site-reset.js       Site-scoped data cleanup
-    storage.js          Settings, presets, protected sites, stats
-    validation.js       URL and domain validation
-  popup/
-    popup.html          Popup HTML
-    popup.css           Design system (CSS variables, dark/light)
-    popup.js            Popup controller
-  options/
-    options.html        Settings page HTML
-    options.css         Options page styles
-    options.js          Settings page controller
-  shared/
-    constants.js        All shared constants (data types, presets, etc.)
-    icons.js            Inline SVG icon system
-    theme.js            Theme switching
-    utils.js            Shared utility functions
-manifests/
-  manifest.chromium.json
-  manifest.firefox.json
-  manifest.safari.json
-icons/                  Generated PNG icons
-scripts/
-  generate-icons.mjs   Icon generator (Node.js only, no deps)
-  build.mjs            Build script
-  verify.mjs           Integrity checker
-  package.mjs          ZIP packager
-tests/
-  validation.test.js   URL/domain validation tests
-  cleanup.test.js      Preset and data type logic tests
-  compatibility.test.js API adapter and capability tests
-```
-
-### Key Design Decisions
-
-**Single source, multiple manifests**
-The same source code targets all browsers. The build script copies `src/` and injects the browser-specific `manifest.json`.
-
-**Capability-driven UI**
-All features are toggled based on what the current browser supports (`capabilities.js`). Firefox's per-site HTTP cache limitation is handled automatically.
-
-**Firefox MV3 with `background.scripts`**
-Firefox MV3 uses `background.scripts` (persistent-ish) instead of `background.service_worker`. The same `background.js` works in both contexts.
-
-**Lazy host permissions**
-The extension does not request `<all_urls>` at install time. Site-specific cookie access uses `optional_host_permissions` — requested lazily when the user actually uses cookie-based features.
-
-**Zero external dependencies**
-No webpack, no rollup, no npm runtime packages. Build scripts use only Node.js built-in modules.
-
----
-
-## Tests
-
-```
-94 tests | 0 failures | 15 test suites
-```
-
-Tests use the Node.js built-in `node:test` runner (Node 18+).
-All tests are pure function tests — no browser API required.
-
----
-
-## Browser-Specific Notes
-
-### Firefox
-- HTTP cache clearing clears the **entire browser cache** (not just the current site)
-- CleanCache shows a notice when this limitation applies
-- `background.scripts` is used instead of `background.service_worker`
-- Extension ID: `cleancache@mehmetyasincaldiran`
-
-### Safari
-- Requires macOS + Xcode for packaging
-- See [SAFARI_BUILD.md](SAFARI_BUILD.md)
-- Some APIs (LocalStorage, Cookies, IndexedDB scoped clearing) may not be available
-
-### Chromium (Chrome, Edge, Brave, Opera)
-- Full feature set including per-site HTTP cache clearing
-- Service worker (non-persistent) background context
-
----
-
-## Permissions
-
-| Permission | Why it's needed |
-|---|---|
-| `activeTab` | Access the current tab's URL and ID |
-| `tabs` | Query active tab, reload tabs |
-| `storage` | Store settings, presets, protected sites locally |
-| `browsingData` | Clear cache, storage, history, form data |
-| `cookies` | Clear site cookies |
-| `contextMenus` | Add right-click menu entries |
-| `scripting` | Unregister service workers from page context |
-| `optional_host_permissions` | Lazy permission for cookie access |
-
----
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Run tests: `npm test`
-4. Build: `npm run build`
-5. Verify: `npm run verify`
-6. Submit a pull request
-
----
-
-## License
-
-[MIT](LICENSE) — Mehmet Yasin Çaldıran
+<div align="center">
+  <p>Built with ❤️ by <a href="https://github.com/YasinCaldiran">Mehmet Yasin Çaldıran</a></p>
+</div>
