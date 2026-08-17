@@ -1,0 +1,22 @@
+{
+  "name": "cleancache",
+  "version": "1.0.0",
+  "description": "Clear. Reload. Start fresh. — Production-ready cross-browser extension for clearing site data and hard reloading.",
+  "author": "Mehmet Yasin Çaldıran",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test tests/validation.test.js tests/cleanup.test.js tests/compatibility.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0"
+  }
+}

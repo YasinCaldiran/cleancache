@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanCache Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+<div class="opts-layout">
+
+  <aside class="opts-sidebar" aria-label="Settings navigation">
+    <div class="opts-sidebar__brand">
+      <img src="../icons/icon128.png" alt="CleanCache Icon" class="brand-icon-animated" />
+      <div class="opts-sidebar__brand-content">
+        <div class="opts-sidebar__brand-name">CleanCache</div>
+        <div class="opts-sidebar__brand-slogan">Clear. Reload. Start fresh.</div>
+      </div>
+    </div>
+
+    <nav aria-label="Settings sections">
+      <ul class="opts-nav" role="list">
+        <li class="opts-nav__item">
+          <button class="opts-nav__link active" data-section="general" aria-current="page">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-general"></span>
+            General
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="presets">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-presets"></span>
+            Cleanup Presets
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="protected">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-protected"></span>
+            Protected Sites
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="appearance">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-appearance"></span>
+            Appearance
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="stats">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-stats"></span>
+            Statistics
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="privacy">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-privacy"></span>
+            Privacy
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="about">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-about"></span>
+            About
+          </button>
+        </li>
+        <li class="opts-nav__item">
+          <button class="opts-nav__link" data-section="advanced">
+            <span class="opts-nav__icon" aria-hidden="true" id="nav-icon-advanced"></span>
+            Advanced
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="opts-main" id="opts-main">
+
+    <section class="opts-section active" id="section-general" aria-labelledby="title-general">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-general">General</h1>
+        <p class="opts-page-subtitle">Configure default behavior and preferences.</p>
+      </header>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Default Preset</div>
+          <div class="opts-card__desc">The preset used when clicking Reset Site from the popup or context menu.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="form-field">
+            <label class="form-label" for="default-preset">Default cleanup preset</label>
+            <select class="form-input form-select" id="default-preset" aria-label="Default cleanup preset">
+              
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Context Menu</div>
+          <div class="opts-card__desc">Add CleanCache to the browser right-click context menu.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="toggle-row">
+            <div class="toggle-row__info">
+              <div class="toggle-row__label">Enable context menu</div>
+              <div class="toggle-row__desc">Adds "Hard Reload" and "Reset This Site" to the right-click menu.</div>
+            </div>
+            <label class="toggle" aria-label="Enable context menu">
+              <input type="checkbox" id="toggle-context-menu" />
+              <span class="toggle__track"></span>
+            </label>
+          </div>
+        </div>
+        <div class="opts-card__footer">
+          <button class="btn btn--primary" id="btn-save-general">Save Changes</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-presets" aria-labelledby="title-presets">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-presets">Cleanup Presets</h1>
+        <p class="opts-page-subtitle">Manage custom cleanup configurations.</p>
+      </header>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Custom Presets</div>
+          <div class="opts-card__desc">Create reusable cleanup presets for your workflow.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="preset-list" id="custom-preset-list">
+            
+          </div>
+          <button class="btn btn--secondary" id="btn-add-preset">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-mr"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Custom Preset
+          </button>
+        </div>
+      </div>
+
+      <div class="opts-card hidden" id="preset-editor">
+        <div class="opts-card__header">
+          <div class="opts-card__title" id="preset-editor-title">New Preset</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="form-field">
+            <label class="form-label" for="preset-name">Preset name</label>
+            <input type="text" class="form-input" id="preset-name" placeholder="My Dev Reset" maxlength="40" />
+          </div>
+          <div class="form-field">
+            <div class="form-label">Data types to clear</div>
+            <div id="preset-editor-types" class="chips-grid" role="group" aria-label="Select data types"></div>
+          </div>
+        </div>
+        <div class="opts-card__footer">
+          <button class="btn btn--ghost" id="btn-cancel-preset">Cancel</button>
+          <button class="btn btn--primary" id="btn-save-preset">Save Preset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-protected" aria-labelledby="title-protected">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-protected">Protected Sites</h1>
+        <p class="opts-page-subtitle">Sites in this list receive extra warnings before cleanup.</p>
+      </header>
+
+      <div class="info-banner" role="note">
+        <span aria-hidden="true" id="protected-info-icon"></span>
+        <div class="info-banner__text">
+          Protected sites still appear in Browser Cleanup results.
+          This list only shows a warning in the popup and prevents accidental single-click resets.
+        </div>
+      </div>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Protected Domains</div>
+          <div class="opts-card__desc">Add domains like <code>mybank.com</code> or <code>accounts.google.com</code>.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="add-domain-row">
+            <label class="sr-only" for="add-domain-input">Domain to protect</label>
+            <input
+              type="text"
+              class="form-input"
+              id="add-domain-input"
+              placeholder="example.com"
+              aria-label="Domain to add to protected list"
+            />
+            <button class="btn btn--primary" id="btn-add-domain">Add Domain</button>
+          </div>
+          <div class="domain-list" id="protected-domain-list" role="list" aria-label="Protected domains">
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-appearance" aria-labelledby="title-appearance">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-appearance">Appearance</h1>
+        <p class="opts-page-subtitle">Choose your preferred color theme.</p>
+      </header>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Theme</div>
+          <div class="opts-card__desc">System theme follows your OS preference automatically.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="theme-options" role="group" aria-label="Theme selection">
+            <button class="theme-btn" id="theme-system" data-theme="system" aria-pressed="false">
+              <span class="theme-btn__icon" aria-hidden="true" id="theme-icon-system"></span>
+              System
+            </button>
+            <button class="theme-btn" id="theme-light" data-theme="light" aria-pressed="false">
+              <span class="theme-btn__icon" aria-hidden="true" id="theme-icon-light"></span>
+              Light
+            </button>
+            <button class="theme-btn" id="theme-dark" data-theme="dark" aria-pressed="false">
+              <span class="theme-btn__icon" aria-hidden="true" id="theme-icon-dark"></span>
+              Dark
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-stats" aria-labelledby="title-stats">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-stats">Statistics</h1>
+        <p class="opts-page-subtitle">Local operation counters — no URLs or site data stored.</p>
+      </header>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Operation Counts</div>
+          <div class="opts-card__desc">Integer counters only. CleanCache never stores which sites were cleaned.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="stats-grid" id="stats-grid">
+            
+          </div>
+        </div>
+        <div class="opts-card__footer">
+          <button class="btn btn--secondary btn--sm" id="btn-reset-stats">Reset Statistics</button>
+        </div>
+      </div>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Statistics Tracking</div>
+          <div class="opts-card__desc">Disable to stop all local counter updates.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="toggle-row">
+            <div class="toggle-row__info">
+              <div class="toggle-row__label">Enable statistics</div>
+              <div class="toggle-row__desc">Count hard reloads, site resets, and browser cleanups locally.</div>
+            </div>
+            <label class="toggle" aria-label="Enable statistics tracking">
+              <input type="checkbox" id="toggle-stats" />
+              <span class="toggle__track"></span>
+            </label>
+          </div>
+        </div>
+        <div class="opts-card__footer">
+          <button class="btn btn--primary" id="btn-save-stats">Save Changes</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-privacy" aria-labelledby="title-privacy">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-privacy">Privacy</h1>
+        <p class="opts-page-subtitle">How CleanCache handles your data.</p>
+      </header>
+
+      <div class="opts-card">
+        <div class="opts-card__body">
+          <div class="info-banner" role="note" id="privacy-info-banner">
+            <span aria-hidden="true" id="privacy-info-icon"></span>
+            <div class="info-banner__text">
+              <strong>Your browsing data stays private.</strong><br />
+              CleanCache performs cleanup through browser extension APIs and does not
+              send your browsing activity, URLs, or cleanup history to the developer or any third-party service.
+            </div>
+          </div>
+
+          <div class="privacy-content">
+            <p class="privacy-text-primary"><strong>What CleanCache stores locally:</strong></p>
+            <ul class="privacy-list">
+              <li>Your extension settings (theme, default preset)</li>
+              <li>Your protected domain list (domain names only)</li>
+              <li>Your custom cleanup presets</li>
+              <li>Integer operation counters (no URLs, no site associations)</li>
+            </ul>
+            <br />
+            <p class="privacy-text-primary"><strong>What CleanCache never stores:</strong></p>
+            <ul class="privacy-list">
+              <li>Browsing history or visited URLs</li>
+              <li>Which sites were cleaned or when</li>
+              <li>Any personally identifiable information</li>
+            </ul>
+            <br />
+            <p>No analytics, no telemetry, no remote servers. All data stays in your browser's local extension storage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Settings Export &amp; Import</div>
+          <div class="opts-card__desc">Export your settings, presets, and protected sites as JSON. Never exports browsing data.</div>
+        </div>
+        <div class="opts-card__body">
+          <div class="export-actions">
+            <button class="btn btn--secondary" id="btn-export">Export Settings</button>
+            <label class="btn btn--secondary btn-import-label" id="btn-import-label">
+              Import Settings
+              <input type="file" id="btn-import-file" accept=".json" class="sr-only" aria-label="Import settings file" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-about" aria-labelledby="title-about">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-about">About</h1>
+        <p class="opts-page-subtitle">Version information and browser capabilities.</p>
+      </header>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">CleanCache</div>
+          <div class="opts-card__desc" id="about-version">Version 1.0.0</div>
+        </div>
+        <div class="opts-card__body about-body">
+          <p>Created by Mehmet Yasin Çaldıran.</p>
+          <p>MIT License. Open source on GitHub.</p>
+          <p class="mt-16">
+            <a href="https://github.com/mehmet-yasin-caldiran/cleancache" target="_blank" rel="noopener">
+              GitHub Repository ↗
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="opts-card">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Browser Capabilities</div>
+          <div class="opts-card__desc">Features available in your current browser.</div>
+        </div>
+        <div class="opts-card__body opts-card__body--no-padding">
+          <table class="capability-table" id="capability-table" aria-label="Browser capabilities">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="capability-tbody">
+              <tr><td colspan="2" class="empty-state">Loading capabilities…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="opts-section" id="section-advanced" aria-labelledby="title-advanced">
+      <header class="opts-page-header">
+        <h1 class="opts-page-title" id="title-advanced">Advanced</h1>
+        <p class="opts-page-subtitle">Advanced settings and reset options.</p>
+      </header>
+
+      <div class="opts-card danger-zone" role="region" aria-label="Danger zone">
+        <div class="opts-card__header">
+          <div class="opts-card__title">Reset CleanCache Settings</div>
+          <div class="opts-card__desc">
+            Restore all extension settings to their defaults. This does not affect your browser data.
+          </div>
+        </div>
+        <div class="opts-card__body">
+          <p class="advanced-desc">
+            This will reset your theme preference, default preset, protected sites list,
+            custom presets, and statistics. Your browser data will not be affected.
+          </p>
+        </div>
+        <div class="opts-card__footer">
+          <button class="btn btn--danger" id="btn-reset-settings">
+            Reset All Settings
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="modal-title">Confirm</h2>
+    </div>
+    <div class="modal__body">
+      <p class="modal__desc" id="modal-desc"></p>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--secondary" id="modal-cancel">Cancel</button>
+      <button class="btn btn--danger" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite" aria-atomic="false"></div>
+
+<script type="module" src="options.js"></script>
+</body>
+</html>

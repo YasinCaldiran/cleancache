@@ -1,0 +1,10 @@
+node_modules/
+release/
+.DS_Store
+Thumbs.db
+*.log
+.env
+
+# dist is committed so developers can load unpacked without running build
+# Uncomment the next line if you prefer not to commit dist
+# dist/

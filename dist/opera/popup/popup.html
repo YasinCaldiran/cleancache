@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CleanCache — Clear site data and hard reload in one click." />
+  <title>CleanCache</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<div class="popup" id="popup-root" role="main">
+
+  <header class="popup-header" role="banner">
+    <div class="popup-brand">
+      <span class="popup-brand__name" aria-label="CleanCache">CleanCache</span>
+      <span class="popup-brand__slogan">Clear. Reload. Start fresh.</span>
+    </div>
+    <button class="btn-icon" id="btn-settings" aria-label="Open settings" title="Settings">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div class="site-info" id="site-info" role="region" aria-label="Current website">
+    <div class="site-info__favicon" id="site-favicon" aria-hidden="true"></div>
+    <div class="site-info__text">
+      <div class="site-info__hostname" id="site-hostname">Loading…</div>
+      <div class="site-info__label" id="site-label">Current website</div>
+    </div>
+  </div>
+
+  <div class="popup-body" id="popup-body">
+    
+    <div class="section" aria-label="Quick actions">
+      <div class="section__label">Quick Actions</div>
+      <div class="action-list">
+        <button class="action-card" id="btn-hard-reload" type="button">
+          <div class="action-card__icon action-card__icon--accent">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          </div>
+          <div class="action-card__content">
+            <div class="action-card__title">Hard Reload</div>
+            <div class="action-card__desc">Reload bypassing browser cache</div>
+          </div>
+          <div class="action-card__arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </button>
+
+        <button class="action-card" id="btn-clear-cache" type="button">
+          <div class="action-card__icon action-card__icon--success">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4M17 9l-5 5-5-5M12 12.8V2.5"/></svg>
+          </div>
+          <div class="action-card__content">
+            <div class="action-card__title">Clear Cache &amp; Reload</div>
+            <div class="action-card__desc">Clear HTTP cache, then hard reload</div>
+          </div>
+          <div class="action-card__arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="section" aria-label="Reset this site">
+      <div class="section__label">Reset This Site</div>
+      
+      <div class="reset-box">
+        <div class="preset-select-wrapper">
+          <select class="preset-select" id="preset-select" aria-label="Select cleanup preset"></select>
+          <div class="preset-select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="chips-grid" id="data-types-grid" role="group" aria-label="Data types to clear">
+          <!-- Dynamically populated chips go here -->
+        </div>
+
+        <button class="btn-primary" id="btn-reset-site" type="button">
+          Reset Site Data
+        </button>
+      </div>
+    </div>
+
+    <details class="accordion" id="collapsible-browser">
+      <summary class="accordion-header" id="browser-cleanup-trigger">
+        <div class="accordion-title">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          Browser-wide Cleanup
+        </div>
+        <div class="accordion-chevron">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </summary>
+      <div class="accordion-body">
+        <div class="accordion-desc">
+          Clears data across <strong>all websites</strong> — not just the current site.
+        </div>
+        
+        <div class="preset-select-wrapper">
+          <select class="preset-select" id="time-range-select">
+            <option value="last15min">Last 15 minutes</option>
+            <option value="lastHour">Last hour</option>
+            <option value="last24h" selected>Last 24 hours</option>
+            <option value="last7d">Last 7 days</option>
+            <option value="last4w">Last 4 weeks</option>
+            <option value="allTime">All time</option>
+          </select>
+          <div class="preset-select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="chips-grid" id="browser-data-types-grid" role="group">
+          <!-- Dynamically populated chips -->
+        </div>
+
+        <button class="btn-secondary" id="btn-browser-cleanup" type="button">
+          Clean Entire Browser
+        </button>
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Confirm Action</div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
+      <button class="btn-primary" id="modal-confirm" style="flex:1; background: var(--danger); box-shadow: none;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

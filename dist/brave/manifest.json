@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "CleanCache",
+  "version": "1.0.0",
+  "description": "Clear site data and hard reload in one click. Cache, storage, cookies, service workers — all supported data types.",
+  "author": "Mehmet Yasin Çaldıran",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "CleanCache — Clear. Reload. Start fresh."
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "browsingData",
+    "cookies",
+    "contextMenus",
+    "scripting"
+  ],
+
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+
+  "host_permissions": [],
+
+  "commands": {
+    "hard-reload": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "Hard reload the current tab (bypass cache)"
+    },
+    "reset-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+X",
+        "mac": "Alt+Shift+X"
+      },
+      "description": "Reset the current site using the default preset"
+    }
+  },
+
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none';"
+  },
+
+  "web_accessible_resources": []
+}
